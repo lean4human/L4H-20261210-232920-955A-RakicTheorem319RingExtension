@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be any unital associative ring, possibly noncommutative.",
+      "id": "ring-domain",
+      "lean_fragment": "∀ (R : Type) [Ring R] (g : R → Option R),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each $x\\in R$, the selection $G$ is either empty or consists of one reflexive inverse $u$, so $xux=x$ and $uxu=u$.",
+      "id": "reflexive-selection",
+      "lean_fragment": "let reflexiveSelection : Prop :=\n      ∀ (x u : R), g x = some u → x * u * x = x ∧ u * x * u = u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Omega$ be the set of elements at which a value is selected.",
+      "id": "support",
+      "lean_fragment": "let supported : R → Prop := fun x => ∃ u : R, g x = some u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x,y\\in R$, write $x\\le_s y$ when $x\\in yR\\cap Ry$.",
+      "id": "space-preorder",
+      "lean_fragment": "let spaceLE : R → R → Prop := fun x y =>\n      (∃ r : R, x = y * r) ∧ (∃ l : R, x = l * y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the minus relation by\n$$\nu\\le^- v\\quad\\Longleftrightarrow\\quad\n\\exists h\\in R,\\quad uhu=u,\\quad hu=hv,\\quad uh=vh.\n$$",
+      "id": "minus-witness",
+      "lean_fragment": "let minusOrder : R → R → Prop := fun u v =>\n      ∃ h : R, u * h * u = u ∧ h * u = h * v ∧ u * h = v * h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $x\\le_{G+}y$ when $x\\le_s y$ and $G(x)$ selects an element $u$ such that $x=xuyux$.",
+      "id": "plus-comparison",
+      "lean_fragment": "let plus : R → R → Prop := fun x y =>\n      spaceLE x y ∧ ∃ u : R, g x = some u ∧ x = x * u * y * u * x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $x\\preceq_{G+}y$ when $x\\le_s y$ and $G(x)$ and $G(y)$ select elements $u$ and $v$, respectively, with $u\\le^-v$.",
+      "id": "strong-comparison",
+      "lean_fragment": "let strongPlus : R → R → Prop := fun x y =>\n      spaceLE x y ∧ ∃ u v : R, g x = some u ∧ g y = some v ∧ minusOrder u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Transitivity quantifies over all triples in $R$, and a successor $z$ distinct from $b$ can lie anywhere in $R$.",
+      "id": "global-transitivity",
+      "lean_fragment": "(∀ ⦃x y z : R⦄, plus x y → plus y z → plus x z) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\le_{G+}$ is transitive on all of $R$, must the following implication hold for every $a,b\\in\\Omega$?\n$$\n\\bigl(a\\le_{G+}b\\ \\land\\ \\exists z\\in R,\\ z\\ne b\\ \\land\\ b\\le_{G+}z\\bigr)\n\\quad\\Longrightarrow\\quad a\\preceq_{G+}b.\n$$",
+      "id": "distinct-successor-implication",
+      "lean_fragment": "∀ (a b : R), supported a → supported b →\n      plus a b → (∃ z : R, z ≠ b ∧ plus b z) → strongPlus a b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4809e3fad30ebf9e2cdd28b6b87066872ec2949d",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes the ring necessity direction with an optional reflexive inverse at each element. It retains transitivity on the whole ring and requires a supported pair whose second element has a distinct successor anywhere in the ring.",
+      "credit": "Dragan S. Rakić posed the extension question and proved the matrix equivalence. The Trureturing dossier specifies the principal ideal ring formulation. Its registered Lean result refutes that implication using upper triangular matrices over the two-element field.",
+      "motivation": "The matrix theorem links transitivity of the g-plus relation to a minus comparison between selected inverses. Rakić asked which matrix results survive over rings. The two principal ideals give the ring interpretation of the space preorder.",
+      "statement": "Let $R$ be any unital associative ring, possibly noncommutative. At each $x\\in R$, the selection $G$ is either empty or consists of one reflexive inverse $u$, so $xux=x$ and $uxu=u$. Let $\\Omega$ be the set of elements at which a value is selected.\n\nFor $x,y\\in R$, write $x\\le_s y$ when $x\\in yR\\cap Ry$. Define the minus relation by\n$$\nu\\le^- v\\quad\\Longleftrightarrow\\quad\n\\exists h\\in R,\\quad uhu=u,\\quad hu=hv,\\quad uh=vh.\n$$\nWrite $x\\le_{G+}y$ when $x\\le_s y$ and $G(x)$ selects an element $u$ such that $x=xuyux$. Write $x\\preceq_{G+}y$ when $x\\le_s y$ and $G(x)$ and $G(y)$ select elements $u$ and $v$, respectively, with $u\\le^-v$.\n\nIf $\\le_{G+}$ is transitive on all of $R$, must the following implication hold for every $a,b\\in\\Omega$?\n$$\n\\bigl(a\\le_{G+}b\\ \\land\\ \\exists z\\in R,\\ z\\ne b\\ \\land\\ b\\le_{G+}z\\bigr)\n\\quad\\Longrightarrow\\quad a\\preceq_{G+}b.\n$$",
+      "title": "Does singleton g-plus transitivity force the strong comparison over rings?"
+    },
+    "zh": {
+      "contribution": "本条形式化环上的必要方向。每个元素可以选一个反身广义逆，也可以不选。传递性覆盖全环，所比较的两个元素都有选值，第二个元素在全环中有一个与它不同的后继。",
+      "credit": "Dragan S. Rakić 提出了推广问题，并证明了矩阵情形的等价关系。Trureturing 档案明确了主理想版本，登记的 Lean 声明使用二元域上的上三角矩阵否证了该环上蕴含式。",
+      "motivation": "矩阵定理把 g-加关系的传递性与所选逆元之间的减序比较联系起来。Rakić 询问哪些矩阵结果在环上仍成立。环上的空间预序由两个主理想定义。",
+      "statement": "设 $R$ 为任意含幺结合环，不要求乘法交换。对每个 $x\\in R$，$G$ 或不选值，或只选一个满足 $xux=x$ 和 $uxu=u$ 的反身广义逆 $u$。记 $\\Omega$ 为有选值的元素组成的集合。\n\n对 $x,y\\in R$，当 $x\\in yR\\cap Ry$ 时记 $x\\le_s y$。减序关系定义为\n$$\nu\\le^- v\\quad\\Longleftrightarrow\\quad\n\\exists h\\in R,\\quad uhu=u,\\quad hu=hv,\\quad uh=vh.\n$$\n当 $x\\le_s y$ 且 $G(x)$ 所选的元素 $u$ 满足 $x=xuyux$ 时，记 $x\\le_{G+}y$。当 $x\\le_s y$ 且 $G(x)$ 和 $G(y)$ 分别选出满足 $u\\le^-v$ 的元素 $u$ 和 $v$ 时，记 $x\\preceq_{G+}y$。\n\n若 $\\le_{G+}$ 在整个 $R$ 上具有传递性，则对任意 $a,b\\in\\Omega$，下列蕴含式是否必然成立？\n$$\n\\bigl(a\\le_{G+}b\\ \\land\\ \\exists z\\in R,\\ z\\ne b\\ \\land\\ b\\le_{G+}z\\bigr)\n\\quad\\Longrightarrow\\quad a\\preceq_{G+}b.\n$$",
+      "title": "环上的单值 g-加关系具有传递性时，能否推出强 g-加比较？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232920-955A-RakicTheorem319RingExtension",
+  "review_scope": {
+    "boundary_cases": "Empty values and empty support are allowed. A self-comparison alone cannot supply a distinct successor. The successor may be outside the support. The zero ring has no distinct successor.",
+    "correspondence": {
+      "conclusion": "When the first element is below the middle element in the g-plus relation, the hypotheses imply the strong g-plus comparison of that pair. The minus-order witness compares the selected inverses in the same direction.",
+      "correspondence": "The frozen manuscript expands (3.4) using the ring space preorder. Lean represents each existence condition directly and distinguishes the global transitivity premise from the supported pair and its distinct successor.",
+      "definitions": "The ring model uses both principal ideals for the space preorder, following the two factorizations on page 5. The inverse identities, support, minus witness, sandwich comparison and strong comparison follow pages 3 and 16–17.",
+      "hypotheses": "Fix a unital associative ring and an optional reflexive selection. Transitivity ranges over all triples. Both compared elements are supported and the middle element has an ordinary g-plus successor distinct from itself.",
+      "reviewer": "site-review-gcM4OvI400dsuQMV--hXtl5oEDysYEUTfV1VprcsGEg",
+      "scope": "The item fixes the principal ideal ring version of the necessity implication. Section 4 locates the broader extension question. The registered Trureturing counterexample answers the specified ring implication.",
+      "source_statement": "Rakić names Theorem 3.19 in the ring extension question in Section 4, pages 33–34. On page 22 the necessity direction derives condition (3.4) from whole-space transitivity."
+    },
+    "dependencies": "The target imports Mathlib ring definitions. The inverse selection, support, principal ideal factorizations, minus relation and both g-plus relations are defined within the frozen proposition.",
+    "domains": "The domain is a unital associative ring with possible noncommutative multiplication. The frozen Lean quantifiers range over rings on Type and all maps to an optional element of that ring.",
+    "nonvacuity": "Blueprint Theorem 1.7 records a partial reflexive selection on the ring of three by three upper triangular matrices over the two-element field. Whole-ring transitivity, support of the pair and the distinct successor are realized there.",
+    "preparer": "site-publication-4809e3fad30ebf9e2cdd28b6b87066872ec2949d",
+    "reviewer": "site-review-gcM4OvI400dsuQMV--hXtl5oEDysYEUTfV1VprcsGEg",
+    "source_sha256": "6ee7b204dcb9f83a162ed6b47fb409fae86351e8c8897073bdbcd602c0b14d34",
+    "target_digest": "49beb606a99dd08269486ef11925a9376032fa16f34502cd744148f4d4d63d8b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dragan S. Rakić"
+    ],
+    "locator": "arXiv:2611.34245v1, §4, pp. 33–34, paragraph beginning “It is natural to ask which of these results can be extended beyond matrices.” Theorem 3.19 and condition (3.4) are on p. 22. The necessity direction is proved for full complex matrix spaces on pp. 22–24. The support and g-plus relations are defined in §3.1–3.2, pp. 16–17.",
+    "path": "README.md",
+    "prior_credit": "Rakić proved the equivalence for full complex matrix spaces and raised the ring-extension question in §4. The TrureTuring dossier specifies the principal-ideal interpretation and records a Lean counterexample to the necessity implication using upper triangular three by three matrices over the two-element field.",
+    "revision": "4809e3fad30ebf9e2cdd28b6b87066872ec2949d",
+    "sha256": "6ee7b204dcb9f83a162ed6b47fb409fae86351e8c8897073bdbcd602c0b14d34"
+  },
+  "source_digest": "6ee7b204dcb9f83a162ed6b47fb409fae86351e8c8897073bdbcd602c0b14d34",
+  "sources": {
+    "README.md": {
+      "sha256": "6ee7b204dcb9f83a162ed6b47fb409fae86351e8c8897073bdbcd602c0b14d34"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Ring.Defs\n\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type) [Ring R] (g : R → Option R),\n    let spaceLE : R → R → Prop := fun x y =>\n      (∃ r : R, x = y * r) ∧ (∃ l : R, x = l * y)\n    let reflexiveSelection : Prop :=\n      ∀ (x u : R), g x = some u → x * u * x = x ∧ u * x * u = u\n    let supported : R → Prop := fun x => ∃ u : R, g x = some u\n    let minusOrder : R → R → Prop := fun u v =>\n      ∃ h : R, u * h * u = u ∧ h * u = h * v ∧ u * h = v * h\n    let plus : R → R → Prop := fun x y =>\n      spaceLE x y ∧ ∃ u : R, g x = some u ∧ x = x * u * y * u * x\n    let strongPlus : R → R → Prop := fun x y =>\n      spaceLE x y ∧ ∃ u v : R, g x = some u ∧ g y = some v ∧ minusOrder u v\n    reflexiveSelection →\n    (∀ ⦃x y z : R⦄, plus x y → plus y z → plus x z) →\n    ∀ (a b : R), supported a → supported b →\n      plus a b → (∃ z : R, z ≠ b ∧ plus b z) → strongPlus a b\n",
+    "state": "preparing",
+    "target_digest": "49beb606a99dd08269486ef11925a9376032fa16f34502cd744148f4d4d63d8b"
+  },
+  "target_id": "proposition"
+}

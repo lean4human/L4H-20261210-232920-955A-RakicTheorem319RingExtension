@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero ring is allowed and contains no distinct successor for its unique element.",
+      "clause": "ring-domain",
+      "conclusion": "The universal claim concerns the necessity implication for each ring and selection satisfying the premises.",
+      "definitions": "The Lean Ring class provides associative multiplication, a multiplicative identity and ring operations.",
+      "dependencies": "Mathlib.Algebra.Ring.Defs supplies the Ring class and the core Option type represents selection.",
+      "hypotheses": "The target allows noncommutative rings and does not require every element to have an inner inverse.",
+      "nonvacuity": "The upper triangular ring over the two-element field realizes the noncommutative domain.",
+      "quantifiers": "The proposition universally quantifies a ring on Type and one optional selection over that ring.",
+      "scope_and_credit": "Rakić raises the ring extension in Section 4. The dossier fixes this precise ring interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inverse conditions hold vacuously at an omitted element even when that element is regular.",
+      "clause": "reflexive-selection",
+      "conclusion": "Every present value therefore belongs to the reflexive part used by the strong relation.",
+      "definitions": "Option implements an empty or singleton image. The two identities require an inner and outer inverse.",
+      "dependencies": "The identities use only multiplication and the core constructors of the optional selection.",
+      "hypotheses": "Both identities apply when the value is present, with the same factor order as equations (1) and (2).",
+      "nonvacuity": "The published Blueprint records selections at zero, two nonunits and every unit in the counterexample.",
+      "quantifiers": "Each ring element and each candidate selected value are universally quantified in the inverse premise.",
+      "scope_and_credit": "Definition 3.3 allows empty images. Theorem 3.19 requires each nonempty image to be a singleton reflexive inverse.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty map makes the supported-pair implication vacuous. A distinct successor may lie outside the support.",
+      "clause": "support",
+      "conclusion": "The strong comparison uses a selected inverse at each end of that pair.",
+      "definitions": "A ring element is supported exactly when the optional value is present.",
+      "dependencies": "Support uses the same optional value as the reflexive selection and the two relations.",
+      "hypotheses": "Condition (3.4) limits the pair of compared elements to the support.",
+      "nonvacuity": "The two compared elements have specified selected values in the registered counterexample.",
+      "quantifiers": "Membership is checked for any element and uses an existentially quantified selected value.",
+      "scope_and_credit": "Definition 3.3 on page 16 defines the support independently of transitivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity witnesses self-comparison, and comparison below zero forces the lower element to be zero.",
+      "clause": "space-preorder",
+      "conclusion": "The space preorder appears in both g-plus relations with the same orientation.",
+      "definitions": "The equation with the factor on the right gives the right principal ideal. The other equation gives the left principal ideal.",
+      "dependencies": "Only ring multiplication and ring elements are used in the two factor equations.",
+      "hypotheses": "Both factorizations must hold to establish membership in the intersection.",
+      "nonvacuity": "The two factorizations of each chain comparison are realized inside the upper triangular ring in the Blueprint.",
+      "quantifiers": "The two independent factor witnesses are existentially quantified over the same ring.",
+      "scope_and_credit": "Page 5 gives the matrix factorizations. The dossier uses their ring analogue for the space preorder.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No outer inverse premise is imposed on this witness. The zero witness works for a zero lower element.",
+      "clause": "minus-witness",
+      "conclusion": "The minus relation compares the lower selected inverse to the upper selected inverse.",
+      "definitions": "The witness is an inner inverse of the lower element and equates left and right products with both elements.",
+      "dependencies": "The ring formulation uses the inner inverse definition from page 3, which is stated before the matrix rank characterizations.",
+      "hypotheses": "The two equalities use the same witness that satisfies the inner inverse equation.",
+      "nonvacuity": "The upper triangular example fails precisely at existence of this witness for the selected pair of inverses.",
+      "quantifiers": "The three equations share one existential witness from the same ring.",
+      "scope_and_credit": "The minus order is recalled in Section 1 and is the relation used on selected inverses in Definition 3.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unsupported lower element has no outgoing comparison. A supported element has a self-comparison.",
+      "clause": "plus-comparison",
+      "conclusion": "This is the ordinary comparison used in the transitivity premise and in both comparisons of condition (3.4).",
+      "definitions": "The predicate conjoins the space preorder with the stated five-factor sandwich equation.",
+      "dependencies": "This predicate uses the local space preorder, the same optional inverse map and associative multiplication.",
+      "hypotheses": "The inverse must be present at the lower element. There is no selection premise at the upper element.",
+      "nonvacuity": "The counterexample realizes the ordinary comparison of the pair and the comparison of the middle element with the identity.",
+      "quantifiers": "For each pair, the witness inverse is the value at the lower element and belongs to the ring.",
+      "scope_and_credit": "Definition 3.7 on page 17 gives the sandwich expression used in this ring formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strong relation requires support at both ends. The identities supply the minus witness for self-comparison of a selected inverse.",
+      "clause": "strong-comparison",
+      "conclusion": "Under the premises, the target requires the strong relation for the same pair and in the same direction.",
+      "definitions": "The strong relation keeps the space preorder and compares the two selected values by the minus relation.",
+      "dependencies": "The local predicate uses the same principal ideal comparison, optional map and two-sided minus witness.",
+      "hypotheses": "The overall selection premise ensures that both selected values satisfy both reflexive inverse identities.",
+      "nonvacuity": "The recorded counterexample realizes the space preorder and both selected values, while the minus comparison fails.",
+      "quantifiers": "Two existential witnesses correspond respectively to the lower and upper elements of the compared pair.",
+      "scope_and_credit": "Definition 3.8 on page 17 supplies this comparison because every selected value is reflexive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last element of a chain may be outside the support since its value is unused.",
+      "clause": "global-transitivity",
+      "conclusion": "The necessity direction takes transitivity as a premise and derives the implication for a supported pair.",
+      "definitions": "Transitivity composes two ordinary g-plus comparisons with the second element of the first comparison as the shared middle element.",
+      "dependencies": "All three ordinary comparisons in the transitivity clause use the same locally defined predicate.",
+      "hypotheses": "Global transitivity and the reflexive selection property are separate premises in the frozen target.",
+      "nonvacuity": "Blueprint Theorem 1.7 records transitivity on all triples for the selection in the counterexample.",
+      "quantifiers": "All three variables of the transitivity premise range over elements of the entire ring.",
+      "scope_and_credit": "Theorem 3.19 on page 22 explicitly quantifies all triples in the whole matrix space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A self-comparison alone cannot witness a distinct successor. The two compared supported elements may be equal.",
+      "clause": "distinct-successor-implication",
+      "conclusion": "The consequent is the strong g-plus comparison of the first element to the middle element.",
+      "definitions": "Nonmaximality is encoded by an ordinary g-plus successor distinct from the middle element.",
+      "dependencies": "This clause reuses the support and both comparisons already defined in the frozen proposition.",
+      "hypotheses": "The supported pair, the lower comparison and the distinct successor supply the antecedent under global transitivity.",
+      "nonvacuity": "The recorded example takes the ring identity as the distinct successor and fails the strong conclusion for its pair.",
+      "quantifiers": "The conclusion ranges over every supported pair. The successor is existentially quantified over the whole ring.",
+      "scope_and_credit": "Page 22 states (3.4), page 23 spells out the distinct successor, and Section 4 names Theorem 3.19 in the extension question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "73900cc2e146ca944ff38aa5022a677390b4a2c1fe1dc0b0cbb7e058a8c9e73c",
+  "repository": "lean4human/L4H-20261210-232920-955A-RakicTheorem319RingExtension",
+  "reviewer_operation": "site-review-gcM4OvI400dsuQMV--hXtl5oEDysYEUTfV1VprcsGEg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Rakić names Theorem 3.19 in the ring extension question on pages 33–34. The frozen manuscript and target cover its necessity implication with the two principal ideal factorizations justified by page 5. The clauses account for the ring and map, both inverse identities, support, the space and minus relations, both g-plus relations, whole-ring transitivity, the supported pair, the distinct successor and the direction of (3.4). Definitions 3.3, 3.7 and 3.8 and the opening of the necessity proof on page 23 determine all remaining conditions.",
+  "source_digest": "6ee7b204dcb9f83a162ed6b47fb409fae86351e8c8897073bdbcd602c0b14d34",
+  "target_id": "proposition"
+}
