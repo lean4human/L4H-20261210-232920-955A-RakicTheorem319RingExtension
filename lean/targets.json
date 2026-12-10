@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232920-955A-RakicTheorem319RingExtension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $R$ be any unital associative ring, possibly noncommutative. At each $x\\in R$, the selection $G$ is either empty or consists of one reflexive inverse $u$, so $xux=x$ and $uxu=u$. Let $\\Omega$ be the set of elements at which a value is selected.\n\nFor $x,y\\in R$, write $x\\le_s y$ when $x\\in yR\\cap Ry$. Define the minus relation by\n$$\nu\\le^- v\\quad\\Longleftrightarrow\\quad\n\\exists h\\in R,\\quad uhu=u,\\quad hu=hv,\\quad uh=vh.\n$$\nWrite $x\\le_{G+}y$ when $x\\le_s y$ and $G(x)$ selects an element $u$ such that $x=xuyux$. Write $x\\preceq_{G+}y$ when $x\\le_s y$ and $G(x)$ and $G(y)$ select elements $u$ and $v$, respectively, with $u\\le^-v$.\n\nIf $\\le_{G+}$ is transitive on all of $R$, must the following implication hold for every $a,b\\in\\Omega$?\n$$\n\\bigl(a\\le_{G+}b\\ \\land\\ \\exists z\\in R,\\ z\\ne b\\ \\land\\ b\\le_{G+}z\\bigr)\n\\quad\\Longrightarrow\\quad a\\preceq_{G+}b.\n$$",
+          "title": "Does singleton g-plus transitivity force the strong comparison over rings?",
+          "value": "The question tests whether global transitivity of a relation defined using one reflexive inverse per supported element forces the corresponding minus-order comparison below a nonmaximal element in a ring."
+        },
+        "zh": {
+          "statement": "设 $R$ 为任意含幺结合环，不要求乘法交换。对每个 $x\\in R$，$G$ 或不选值，或只选一个满足 $xux=x$ 和 $uxu=u$ 的反身广义逆 $u$。记 $\\Omega$ 为有选值的元素组成的集合。\n\n对 $x,y\\in R$，当 $x\\in yR\\cap Ry$ 时记 $x\\le_s y$。减序关系定义为\n$$\nu\\le^- v\\quad\\Longleftrightarrow\\quad\n\\exists h\\in R,\\quad uhu=u,\\quad hu=hv,\\quad uh=vh.\n$$\n当 $x\\le_s y$ 且 $G(x)$ 所选的元素 $u$ 满足 $x=xuyux$ 时，记 $x\\le_{G+}y$。当 $x\\le_s y$ 且 $G(x)$ 和 $G(y)$ 分别选出满足 $u\\le^-v$ 的元素 $u$ 和 $v$ 时，记 $x\\preceq_{G+}y$。\n\n若 $\\le_{G+}$ 在整个 $R$ 上具有传递性，则对任意 $a,b\\in\\Omega$，下列蕴含式是否必然成立？\n$$\n\\bigl(a\\le_{G+}b\\ \\land\\ \\exists z\\in R,\\ z\\ne b\\ \\land\\ b\\le_{G+}z\\bigr)\n\\quad\\Longrightarrow\\quad a\\preceq_{G+}b.\n$$",
+          "title": "环上的单值 g-加关系具有传递性时，能否推出强 g-加比较？",
+          "value": "本题检验在环上，每个支撑元素只选一个反身广义逆时，由此定义的 g-加关系若在全环传递，能否迫使非极大元素下方的相应逆元满足减序比较。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dragan S. Rakić"
+        ],
+        "locator": "arXiv:2611.34245v1, §4, pp. 33–34, paragraph beginning “It is natural to ask which of these results can be extended beyond matrices.” Theorem 3.19 and condition (3.4) are on p. 22. The necessity direction is proved for full complex matrix spaces on pp. 22–24. The support and g-plus relations are defined in §3.1–3.2, pp. 16–17.",
+        "path": "README.md",
+        "prior_credit": "Rakić proved the equivalence for full complex matrix spaces and raised the ring-extension question in §4. The TrureTuring dossier specifies the principal-ideal interpretation and records a Lean counterexample to the necessity implication using upper triangular three by three matrices over the two-element field.",
+        "revision": "4809e3fad30ebf9e2cdd28b6b87066872ec2949d",
+        "sha256": "6ee7b204dcb9f83a162ed6b47fb409fae86351e8c8897073bdbcd602c0b14d34"
+      },
+      "state": "preparing",
+      "target_digest": "49beb606a99dd08269486ef11925a9376032fa16f34502cd744148f4d4d63d8b"
+    }
+  }
 }
