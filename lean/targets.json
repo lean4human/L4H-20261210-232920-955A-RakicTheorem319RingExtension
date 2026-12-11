@@ -24,6 +24,30 @@
           "value": "本题检验在环上，每个支撑元素只选一个反身广义逆时，由此定义的 g-加关系若在全环传递，能否迫使非极大元素下方的相应逆元满足减序比较。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty values and empty support are allowed. A self-comparison alone cannot supply a distinct successor. The successor may be outside the support. The zero ring has no distinct successor.",
+        "correspondence": {
+          "conclusion": "When the first element is below the middle element in the g-plus relation, the hypotheses imply the strong g-plus comparison of that pair. The minus-order witness compares the selected inverses in the same direction.",
+          "correspondence": "The frozen manuscript expands (3.4) using the ring space preorder. Lean represents each existence condition directly and distinguishes the global transitivity premise from the supported pair and its distinct successor.",
+          "definitions": "The ring model uses both principal ideals for the space preorder, following the two factorizations on page 5. The inverse identities, support, minus witness, sandwich comparison and strong comparison follow pages 3 and 16–17.",
+          "hypotheses": "Fix a unital associative ring and an optional reflexive selection. Transitivity ranges over all triples. Both compared elements are supported and the middle element has an ordinary g-plus successor distinct from itself.",
+          "reviewer": "site-review-gcM4OvI400dsuQMV--hXtl5oEDysYEUTfV1VprcsGEg",
+          "scope": "The item fixes the principal ideal ring version of the necessity implication. Section 4 locates the broader extension question. The registered Trureturing counterexample answers the specified ring implication.",
+          "source_statement": "Rakić names Theorem 3.19 in the ring extension question in Section 4, pages 33–34. On page 22 the necessity direction derives condition (3.4) from whole-space transitivity."
+        },
+        "dependencies": "The target imports Mathlib ring definitions. The inverse selection, support, principal ideal factorizations, minus relation and both g-plus relations are defined within the frozen proposition.",
+        "domains": "The domain is a unital associative ring with possible noncommutative multiplication. The frozen Lean quantifiers range over rings on Type and all maps to an optional element of that ring.",
+        "evidence": {
+          "audit_sha256": "e0e0f0b8109ffe921506ea573f8f0d8b725d25401739c8605a32f2c9f890470b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "73900cc2e146ca944ff38aa5022a677390b4a2c1fe1dc0b0cbb7e058a8c9e73c"
+        },
+        "nonvacuity": "Blueprint Theorem 1.7 records a partial reflexive selection on the ring of three by three upper triangular matrices over the two-element field. Whole-ring transitivity, support of the pair and the distinct successor are realized there.",
+        "preparer": "site-publication-4809e3fad30ebf9e2cdd28b6b87066872ec2949d",
+        "reviewer": "site-review-gcM4OvI400dsuQMV--hXtl5oEDysYEUTfV1VprcsGEg",
+        "source_sha256": "6ee7b204dcb9f83a162ed6b47fb409fae86351e8c8897073bdbcd602c0b14d34",
+        "target_digest": "49beb606a99dd08269486ef11925a9376032fa16f34502cd744148f4d4d63d8b"
+      },
       "source": {
         "authors": [
           "Dragan S. Rakić"
@@ -34,7 +58,7 @@
         "revision": "4809e3fad30ebf9e2cdd28b6b87066872ec2949d",
         "sha256": "6ee7b204dcb9f83a162ed6b47fb409fae86351e8c8897073bdbcd602c0b14d34"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "49beb606a99dd08269486ef11925a9376032fa16f34502cd744148f4d4d63d8b"
     }
   }
